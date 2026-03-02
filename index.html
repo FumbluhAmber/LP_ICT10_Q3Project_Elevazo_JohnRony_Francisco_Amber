@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Intramurals SY 2025-2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --red:   #e65160;
+      --blue:   #588ad6;
+      --green:  #3adf87;
+      --yellow: #f1c950;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg,
+        #001f3f 0%,     
+    #003f5c 15%,    
+    #005f73 30%,    
+    #0a9396 45%,    
+    #48cae4 60%,    
+    #90e0ef 75%,    
+    #0077b6 90%,    
+    #001f3f 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 10s ease infinite;
+    }
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 24px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.3)
+      position: sticky; top: 0; z-index: 100;
+    }
+    .brand { font-weight: 800; font-size: 14px; color: #444; }
+    .nav-links { display: flex; gap: 8px; }
+    .nav-links button {
+      border: none; cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      font-size: 13px; font-weight: 700;
+      padding: 5px 14px; border-radius: 20px;
+      color: #fff; transition: all 0.2s;
+    }
+    .nav-links button:hover { opacity: 0.82; transform: translateY(-1px); }
+    .btn-signup  { background: var(--pink); }
+    .btn-team    { background: var(--blue); }
+    .btn-players { background: var(--green); color: #333 !important; }
+
+   
+    .page { display: none; }
+    .page.active {
+      display: flex; justify-content: center; align-items: flex-start;
+      min-height: calc(100vh - 48px); padding: 40px 20px;
+    }
+
+    
+    .card {
+      background: rgba(255,255,255,0.78);
+      backdrop-filter: blur(16px);
+      border-radius: 18px;
+      padding: 36px 44px;
+      width: 100%; max-width: 420px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.10);
+      border: 1px solid rgba(255,255,255,0.85);
+      animation: fadeUp 0.4s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .card h1 { font-size: 22px; font-weight: 800; color: #333; text-align: center; margin-bottom: 22px; }
+
+
+    .field {
+      width: 100%; border: none;
+      border-bottom: 1.5px solid #ccc;
+      padding: 8px 4px; margin-bottom: 16px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 14px; background: transparent;
+      outline: none; color: #333; transition: border-color 0.2s;
+    }
+    .field:focus { border-color: #7eb8ff; }
+
+    select.field {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23999' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 6px center;
+      padding-right: 24px; cursor: pointer;
+    }
+
+    .btn-rainbow {
+      width: 100%; padding: 10px; border: none; border-radius: 25px;
+      background: linear-gradient(90deg, var(--pink), var(--blue), var(--green), var(--yellow));
+      background-size: 200% 100%;
+      animation: btnShift 3s ease infinite;
+      color: #fff; font-family: 'Nunito', sans-serif;
+      font-weight: 800; font-size: 15px;
+      cursor: pointer; letter-spacing: 0.5px;
+      transition: opacity 0.2s; margin-top: 4px;
+    }
+    .btn-rainbow:hover { opacity: 0.88; }
+    @keyframes btnShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .msg { text-align: center; margin-top: 14px; font-size: 13px; font-weight: 600; min-height: 18px; }
+    .msg.error   { color: #e05050; }
+    .msg.success { color: #3a9a5c; }
+
+  .strength-wrap { margin-bottom: 16px; }
+    .strength-bar-bg { height: 4px; background: #eee; border-radius: 4px; overflow: hidden; }
+    .strength-bar { height: 100%; width: 0%; border-radius: 4px; transition: width 0.3s, background 0.3s; }
+    .strength-label { font-size: 11px; font-weight: 700; color: #bbb; margin-top: 4px; text-align: right; }
+
+    .hints { margin-top: 18px; padding-top: 14px; border-top: 1px solid #eee; }
+    .hints p  { font-size: 12px; color: #999; font-weight: 700; margin-bottom: 4px; }
+    .hints ul { font-size: 12px; color: #bbb; padding-left: 16px; line-height: 1.9; }
+
+
+    .question-block { margin-bottom: 20px; }
+    .question-label { font-size: 13px; font-weight: 700; color: #555; margin-bottom: 8px; display: block; }
+    .radio-group { display: flex; gap: 20px; }
+    .radio-group label {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 14px; font-weight: 600; color: #444; cursor: pointer;
+    }
+    .radio-group input[type="radio"] { accent-color: var(--pink); width: 15px; height: 15px; cursor: pointer; }
+
+   #team-result { display: none; margin-top: 24px; animation: fadeUp 0.5s ease; }
+
+    .result-eligible {
+      text-align: center; padding: 22px 20px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.6);
+      border: 1.5px solid rgba(255,255,255,0.9);
+    }
+    .result-eligible .congrats { font-size: 14px; font-weight: 700; color: #555; margin-bottom: 2px; }
+    .result-eligible .team-name { font-size: 22px; font-weight: 900; margin: 6px 0 16px; }
+    .result-eligible img {
+      width: 190px; height: auto;
+      filter: drop-shadow(0 4px 14px rgba(0,0,0,0.14));
+      transition: transform 0.3s;
+    }
+    .result-eligible img:hover { transform: scale(1.05); }
+
+    .result-ineligible {
+      padding: 18px 20px; border-radius: 14px;
+      background: rgba(255, 80, 80, 0.07);
+      border: 1.5px solid rgba(255,80,80,0.2);
+    }
+    .result-ineligible .ineligible-title {
+      font-size: 15px; font-weight: 800; color: #c0392b;
+      margin-bottom: 12px; text-align: center;
+    }
+    .result-ineligible ul { list-style: none; padding: 0; }
+    .result-ineligible ul li {
+      font-size: 13px; font-weight: 600; color: #666;
+      padding: 7px 0; border-bottom: 1px solid rgba(0,0,0,0.06);
+      display: flex; align-items: flex-start; gap: 8px; line-height: 1.5;
+    }
+    .result-ineligible ul li:last-child { border-bottom: none; }
+    .result-ineligible ul li .ri { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+
+    .team-blue   { color: #2471a3; }
+    .team-red    { color: #c0392b; }
+    .team-yellow { color: #b7860b; }
+    .team-green  { color: #1e8449; }
+
+
+    .placeholder { text-align: center; }
+    .placeholder .big-icon { font-size: 48px; margin-bottom: 12px; }
+    .placeholder p { color: #888; font-size: 14px; margin-top: 8px; line-height: 1.7; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="brand">Intramurals SY 2025-2026</span>
+  <div class="nav-links">
+    <button class="btn-signup"  onclick="showPage('signup')">Sign Up</button>
+    <button class="btn-team"    onclick="showPage('team')">Team Checker</button>
+    <button class="btn-players" onclick="showPage('players')">Players</button>
+  </div>
+</nav>
+
+<div id="page-signup" class="page active">
+  <div class="card">
+    <h1>Create Account</h1>
+
+    <input id="username" class="field" type="text" placeholder="Username" oninput="clearSignupMsg()" />
+    <input id="password" class="field" type="password" placeholder="Password" oninput="updateStrength()" />
+
+    <div class="strength-wrap">
+      <div class="strength-bar-bg"><div class="strength-bar" id="strength-bar"></div></div>
+      <div class="strength-label" id="strength-label"></div>
+    </div>
+
+    <button class="btn-rainbow" onclick="handleSignup()">Sign up</button>
+    <div class="msg" id="signup-msg"></div>
+
+    <div class="hints">
+      <p>Requirements:</p>
+      <ul>
+        <li>Username: at least 7 characters</li>
+        <li>Password: at least 10 characters</li>
+        <li>Password: at least one letter</li>
+        <li>Password: at least one number</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+<div id="page-team" class="page">
+  <div class="card">
+    <h1>Team Checker</h1>
+
+    <div class="question-block">
+      <span class="question-label">Are you done with the online registration?</span>
+      <div class="radio-group">
+        <label><input type="radio" name="registered" value="yes" onclick="resetResult()" /> Yes</label>
+        <label><input type="radio" name="registered" value="no"  onclick="resetResult()" /> No</label>
+      </div>
+    </div>
+
+
+    <div class="question-block">
+      <span class="question-label">Do you have the medical clearance from the clinic?</span>
+      <div class="radio-group">
+        <label><input type="radio" name="medical" value="yes" onclick="resetResult()" /> Yes</label>
+        <label><input type="radio" name="medical" value="no"  onclick="resetResult()" /> No</label>
+      </div>
+    </div>
+
+
+    <div class="question-block">
+      <span class="question-label">What's your Grade &amp; Section?</span>
+      <select id="grade-select" class="field" onchange="resetResult()">
+        <option value="">Select Grade</option>
+        <option value="7">Grade 7</option>
+        <option value="8">Grade 8</option>
+        <option value="9">Grade 9</option>
+        <option value="10">Grade 10</option>
+        <option value="11">Grade 11</option>
+        <option value="12">Grade 12</option>
+      </select>
+      <select id="section-select" class="field" onchange="resetResult()">
+        <option value="">Select Section</option>
+        <option>Emerald</option>
+        <option>Garnet</option>
+        <option>Ruby</option>
+        <option>Sapphire</option>
+        <option>Topaz</option>
+      </select>
+    </div>
+
+    <button class="btn-rainbow" onclick="checkTeam()">Check My Team</button>
+
+    <div id="team-result"></div>
+  </div>
+</div>
+
+
+<div id="page-players" class="page">
+  <div class="card" style="max-width:460px;">
+    <h1>Intramurals Players</h1>
+    <button class="btn-rainbow" id="reveal-btn" style="margin-bottom:22px;" onclick="revealPlayers()">Click here</button>
+    <ol class="player-list" id="player-list"></ol>
+    <script>
+
+      const players = [
+        "Arevalo", "Atienza", "Cubillas", "David", "De Guzman",
+        "De La Paz", "De Leon", "De Luna", "Deinla", "Elevazo",
+        "Francisco", "Ganal", "Lacerna", "Lavilla", "Luna",
+        "Morishita", "Ortega", "Pangilinan", "Salonga", "Santiaguel",
+        "Solis", "Sta. Maria", "Tubangi", "Urrutia", "Valeroso", "Villanueva"
+      ];
+
+
+      const list = document.getElementById('player-list');
+      for (const player of players) {
+        const li = document.createElement('li');
+        li.textContent = player;
+        list.appendChild(li);
+      }
+    </script>
+  </div>
+</div>
+
+<style>
+  .player-list {
+    list-style: none;
+    padding: 0; margin: 0;
+    counter-reset: player-counter;
+  }
+  .player-list li {
+    counter-increment: player-counter;
+    padding: 7px 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #555;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    text-align: center;
+    opacity: 0;
+    transform: translateX(-36px);
+  }
+  .player-list li.revealed {
+    animation: rollIn 0.45s ease forwards;
+  }
+  @keyframes rollIn {
+    from { opacity: 0; transform: translateX(-36px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  .player-list li:last-child { border-bottom: none; }
+  .player-list li:hover { background: rgba(126,184,255,0.12); border-radius: 6px; }
+  .player-list li::before {
+    content: counter(player-counter) ") ";
+    color: #aaa;
+    font-weight: 700;
+    font-size: 13px;
+  }
+</style>
+
+<canvas id="confetti-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;display:none;"></canvas>
+
+<script>
+
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function updateStrength() {
+    clearSignupMsg();
+    const p = document.getElementById('password').value;
+    const bar = document.getElementById('strength-bar');
+    const lbl = document.getElementById('strength-label');
+    let score = 0;
+    if (p.length >= 10)       score++;
+    if (/[a-zA-Z]/.test(p))  score++;
+    if (/[0-9]/.test(p))     score++;
+    if (p.length >= 14)       score++;
+    const levels = [
+      { w: '0%',   bg: '#eee',           txt: ''       },
+      { w: '33%',  bg: 'var(--pink)',     txt: 'Weak'   },
+      { w: '60%',  bg: 'var(--yellow)',   txt: 'Fair'   },
+      { w: '85%',  bg: 'var(--blue)',     txt: 'Good'   },
+      { w: '100%', bg: 'var(--green)',    txt: 'Strong' },
+    ];
+    const lvl = levels[Math.min(score, 4)];
+    bar.style.width      = lvl.w;
+    bar.style.background = lvl.bg;
+    lbl.textContent      = lvl.txt;
+  }
+
+  function handleSignup() {
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+
+    if (username.length < 7) {
+      showSignupMsg('Username must be at least 7 characters long.', 'error'); return;
+    }
+    if (password.length < 10) {
+      showSignupMsg('Password must be at least 10 characters long.', 'error'); return;
+    }
+    if (!/[a-zA-Z]/.test(password)) {
+      showSignupMsg('Password must contain at least one letter.', 'error'); return;
+    }
+    if (!/[0-9]/.test(password)) {
+      showSignupMsg('Password must contain at least one number.', 'error'); return;
+    }
+
+    const users = JSON.parse(localStorage.getItem('intramurals_users') || '{}');
+    if (users[username]) {
+      showSignupMsg('Username already exists. Please choose another.', 'error'); return;
+    }
+    users[username] = password;
+    localStorage.setItem('intramurals_users', JSON.stringify(users));
+    showSignupMsg('Account created. You may now log in using your credentials.', 'success');
+    document.getElementById('username').value = '';
+    document.getElementById('password').value = '';
+    document.getElementById('strength-bar').style.width = '0%';
+    document.getElementById('strength-label').textContent = '';
+  }
+
+  function showSignupMsg(text, type) {
+    const el = document.getElementById('signup-msg');
+    el.textContent = text;
+    el.className = 'msg ' + type;
+  }
+  function clearSignupMsg() {
+    const el = document.getElementById('signup-msg');
+    el.textContent = ''; el.className = 'msg';
+  }
+
+ const TEAMS = [
+    { name: 'Blue Bears',    colorClass: 'team-blue',   img: 'BB.jpg',  emoji: '🐻' },
+    { name: 'Red Bulldogs',  colorClass: 'team-red',    img: 'RB.jpg',  emoji: '🐶' },
+    { name: 'Yellow Tigers', colorClass: 'team-yellow', img: 'YT.jpg',  emoji: '🐯' },
+    { name: 'Green Hornets', colorClass: 'team-green',  img: 'GH.jpg',  emoji: '🐝' },
+  ];
+
+  function assignTeam(grade, section) {
+    // Deterministic assignment: hash of grade + section
+    const key = grade + section;
+    let hash = 0;
+    for (let i = 0; i < key.length; i++) hash += key.charCodeAt(i);
+    return TEAMS[hash % TEAMS.length];
+  }
+
+  function resetResult() {
+    const el = document.getElementById('team-result');
+    el.style.display = 'none';
+    el.innerHTML = '';
+  }
+
+  function checkTeam() {
+    const registeredEl = document.querySelector('input[name="registered"]:checked');
+    const medicalEl    = document.querySelector('input[name="medical"]:checked');
+    const grade        = document.getElementById('grade-select').value;
+    const section      = document.getElementById('section-select').value;
+    const resultEl     = document.getElementById('team-result');
+
+
+    if (!registeredEl || !medicalEl || !grade || !section) {
+      resultEl.style.display = 'block';
+      resultEl.innerHTML = `<p class="msg error" style="margin-top:0;text-align:center;">⚠️ Please answer all questions before checking.</p>`;
+      return;
+    }
+
+    const isRegistered = registeredEl.value === 'yes';
+    const hasMedical   = medicalEl.value === 'yes';
+    const gradeNum     = parseInt(grade);
+    const isValidGrade = gradeNum >= 7 && gradeNum <= 10;
+    const eligible     = isRegistered && hasMedical && isValidGrade;
+
+    resultEl.style.display = 'block';
+
+    if (eligible) {
+      const team = assignTeam(grade, section);
+      resultEl.innerHTML = `
+        <div class="result-eligible">
+          <div class="congrats">🎉 Congratulations! You are part of the</div>
+          <div class="team-name ${team.colorClass}">${team.emoji} ${team.name}</div>
+          <img src="${team.img}" alt="${team.name} logo"
+               onerror="this.outerHTML='<div style=\'font-size:72px;margin-top:8px\'>${team.emoji}</div>'" />
+        </div>`;
+    } else {
+      const issues = [];
+      if (!isRegistered)
+        issues.push({ icon: '🌐', text: 'Please complete your <strong>online Intramurals registration</strong> before participating.' });
+      if (!hasMedical)
+        issues.push({ icon: '🏥', text: 'Please secure a <strong>medical clearance</strong> from the school clinic.' });
+      if (!isValidGrade)
+        issues.push({ icon: '📚', text: 'Only students in <strong>Grades 7–10</strong> are eligible to join the Intramurals.' });
+
+      resultEl.innerHTML = `
+        <div class="result-ineligible">
+          <div class="ineligible-title">❌ Not Eligible to Join</div>
+          <ul>${issues.map(i => `<li><span class="ri">${i.icon}</span><span>${i.text}</span></li>`).join('')}</ul>
+        </div>`;
+    }
+
+    resultEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function revealPlayers() {
+    const btn   = document.getElementById('reveal-btn');
+    const items = document.querySelectorAll('#player-list li');
+
+    btn.disabled = true;
+    btn.style.opacity = '0.6';
+    btn.style.cursor  = 'default';
+    btn.textContent   = '🎉 Revealed!';
+
+    items.forEach((li, i) => {
+      setTimeout(() => li.classList.add('revealed'), i * 90);
+    });
+
+    setTimeout(launchConfetti, 150);
+  }
+
+  function launchConfetti() {
+    const canvas = document.getElementById('confetti-canvas');
+    canvas.style.display = 'block';
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const ctx = canvas.getContext('2d');
+
+    const colors = ['#ff7eb3','#7eb8ff','#7effb2','#ffe07e','#d4baff','#ff9f7e','#baefff','#ffb347'];
+    const pieces = Array.from({ length: 180 }, () => ({
+      x:        Math.random() * canvas.width,
+      y:        Math.random() * -canvas.height * 0.5,
+      w:        Math.random() * 11 + 5,
+      h:        Math.random() * 6  + 3,
+      color:    colors[Math.floor(Math.random() * colors.length)],
+      rot:      Math.random() * Math.PI * 2,
+      rotSpeed: (Math.random() - 0.5) * 0.14,
+      vx:       (Math.random() - 0.5) * 3.5,
+      vy:       Math.random() * 4 + 1.5,
+      opacity:  1,
+    }));
+
+    let frame = 0;
+    const total = 240;
+
+    (function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach(p => {
+        p.x   += p.vx;
+        p.y   += p.vy;
+        p.rot += p.rotSpeed;
+        if (frame > total * 0.55) p.opacity -= 0.016;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.opacity);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      frame++;
+      if (frame < total) requestAnimationFrame(draw);
+      else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        canvas.style.display = 'none';
+      }
+    })();
+  }
+</script>
+</body>
+</html>
